@@ -4,7 +4,7 @@ description: >-
   Verify a headless RizomUV 2027 installation and report whether batch UV work can
   run on this machine. No arbitrary Python execution.
 license: MIT
-compatibility: "RizomUV 2027.0.417+ (headless); dcc-mcp-core 0.20.36+"
+compatibility: "RizomUV 2027.0.417+ (headless); dcc-mcp-core 0.22.2+"
 allowed-tools: "python"
 metadata:
   dcc-mcp:

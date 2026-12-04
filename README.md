@@ -15,7 +15,36 @@ difference between a batch that finishes and a batch that hangs:
 - user settings are not touched, so runs are reproducible
 - the command log is a replayable script: drive the GUI once, replay it headless
 
-## Install
+## Install the official CLI
+
+`dccmcp` is the standard command-line control plane for DCC-MCP. Install it
+from the [DCC-MCP CLI repository](https://github.com/dcc-mcp/dcc-mcp-cli) so
+agents can discover and invoke installed adapters. `dcc-mcp-cli` remains a
+compatibility alias; do not install the legacy CLI shipped by older Core
+releases. Review the downloaded installer before execution.
+
+```bash
+# Linux/macOS
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+```
+
+```powershell
+# Windows PowerShell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+```
+
+Keep the CLI current with `dccmcp update`. Windows users can also use
+`winget install --id DccMcp.DccMcpCli --exact`; macOS users can use
+`brew tap dcc-mcp/tap && brew install dccmcp`.
+
+## Install this adapter
+
+Install the adapter package into the same environment that provides the
+supported RizomUV runtime:
 
 ```bash
 pip install dcc-mcp-rizomuv
@@ -32,15 +61,30 @@ point `RIZOMUV_LINK_DIR` at it.
 | `RIZOMUV_LINK_DIR` | Point at an extracted RizomUVLink package. |
 | `DCC_MCP_RIZOMUV_ALLOWED_ROOTS` | `os.pathsep`-separated roots that reads and writes are confined to. |
 
+This package path is a host-side supplement for the installed RizomUV
+runtime. The package does not bundle RizomUV or replace the official CLI.
+
 ## Usage
 
 ```bash
+# Discover RizomUV tools through the standard CLI
+dccmcp dcc-types
+dccmcp list
+dccmcp search --query "UV unwrap" --dcc-type rizomuv
+dccmcp describe TOOL_SLUG
+dccmcp call TOOL_SLUG --json '{"key":"value"}'
+
+# Check headless readiness directly
 # Is headless RizomUV usable here?
 dcc-mcp-rizomuv doctor --json
 
 # Run the MCP server
 dcc-mcp-rizomuv
 ```
+
+Replace `TOOL_SLUG` with a tool name returned by `dccmcp search` or
+`dccmcp describe`. An inactive packaged skill can be loaded with
+`dccmcp load-skill <skill-name> --dcc-type rizomuv` before retrying the call.
 
 ```python
 from dcc_mcp_rizomuv import RizomuvSession

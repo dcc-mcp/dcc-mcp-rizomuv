@@ -23,7 +23,7 @@ classifiers=[
 ]
 # A003: an explicit lower bound is mandatory. A012: 0.20.36 is the organisation
 # baseline, the highest floor any adapter already declares.
-dependencies=["dcc-mcp-core>=0.20.36,<1.0.0"]
+dependencies=["dcc-mcp-core>=0.22.2,<1.0.0"]
 
 [project.urls]
 Homepage="https://github.com/dcc-mcp/dcc-mcp-rizomuv"

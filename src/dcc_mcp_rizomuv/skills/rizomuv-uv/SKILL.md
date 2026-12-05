@@ -4,7 +4,7 @@ description: >-
   Unwrap and pack UVs for meshes through a headless RizomUV instance, one file or
   a whole folder, without any window ever appearing.
 license: MIT
-compatibility: "RizomUV 2027.0.417+ (headless); dcc-mcp-core 0.20.36+"
+compatibility: "RizomUV 2027.0.417+ (headless); dcc-mcp-core 0.22.2+"
 allowed-tools: "python"
 metadata:
   dcc-mcp:

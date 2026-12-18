@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/dcc-mcp/dcc-mcp-rizomuv/compare/v0.1.2...v0.1.3) (2026-12-18)
+
+
+### Documentation
+
+* clarify implementation and native validation evidence ([#4](https://github.com/dcc-mcp/dcc-mcp-rizomuv/issues/4)) ([781294e](https://github.com/dcc-mcp/dcc-mcp-rizomuv/commit/781294e407cf71b1d47f1aae7a89c661ae2bc78f))
+
 ## [0.1.2](https://github.com/dcc-mcp/dcc-mcp-rizomuv/compare/v0.1.1...v0.1.2) (2026-12-06)
 
 
